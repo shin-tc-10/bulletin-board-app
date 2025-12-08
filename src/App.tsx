@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import logo from './logo.svg';
 import './App.css';
 
@@ -14,20 +14,30 @@ export default function App() {
 export function Header() {
   return (
       <header className="app-header">
-        React Bulletin Board App
+        <h1>React Bulletin Board App</h1>
       </header>
   )
 }
 export function Main() {
+  const [post, setPost] = useState('');
+
+
+
   return (
-      <header className="app-header">
-        Mainです
-      </header>
+      <main className="app-main">
+        <div>
+          <h2>投稿フォーム</h2>
+          <form>
+            <textarea></textarea>
+            <button type="submit">投稿</button>
+          </form>
+        </div>
+      </main>
   )
 }
 export function Footer() {
   return (
-      <footer className="App-footer">
+      <footer className="app-footer">
         ©️React Bulletin Board App 2025
       </footer>
   )
