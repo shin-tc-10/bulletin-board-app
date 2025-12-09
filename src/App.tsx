@@ -19,16 +19,22 @@ export function Header() {
   )
 }
 export function Main() {
-  const [post, setPost] = useState('');
+  const [post, setPost] = useState<string>('');
 
+  function setInput(inputValue: string) {
+    setPost(inputValue)
+  }
 
+  function addPost() {
+
+  }
 
   return (
       <main className="app-main">
         <div>
           <h2>投稿フォーム</h2>
           <form>
-            <textarea></textarea>
+            <input placeholder="投稿内容を入力" onChange={(e) => setInput(e.target.value)}></input>
             <button type="submit">投稿</button>
           </form>
         </div>
